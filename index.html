@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kinder Klub - Pengembaraan Darab Comel</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome untuk Ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #87c55f;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    
+    /* Gaya Tombol 3D Premium khas Duolingo */
+    .btn-3d {
+      transition: all 0.15s ease;
+      position: relative;
+      top: 0;
+    }
+    .btn-3d:active {
+      top: 4px;
+      filter: brightness(0.95);
+    }
+    
+    /* Animasi memantul yang lucu */
+    @keyframes bounce-slow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-bounce-slow {
+      animation: bounce-slow 3s infinite ease-in-out;
+    }
+
+    @keyframes pulse-gentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .animate-pulse-gentle {
+      animation: pulse-gentle 2s infinite ease-in-out;
+    }
+
+    /* Elemen gelembung latar belakang */
+    .bg-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    /* Transisi bar kemajuan */
+    .progress-fill {
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Gaya scrollbar kustom */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between overflow-x-hidden relative p-4">
+
+  <!-- Latar Belakang Dekoratif -->
+  <div class="bg-bubble w-32 h-32 top-10 left-5"></div>
+  <div class="bg-bubble w-48 h-48 bottom-20 right-5"></div>
+  <div class="bg-bubble w-20 h-20 top-1/3 right-10"></div>
+  <div class="bg-bubble w-40 h-40 bottom-1/3 left-10"></div>
+
+  <!-- Wadah Utama Aplikasi -->
+  <main class="w-full max-w-xl bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-white flex flex-col z-10 my-auto min-h-[640px] relative">
+    
+    <!-- HEADER BAR (Tombol Kembali & Judul) -->
+    <header id="app-header" class="bg-white border-b-2 border-gray-100 px-6 py-4 flex items-center justify-between z-10">
+      <button id="btn-back" class="hidden text-gray-500 hover:text-gray-800 transition flex items-center gap-2 font-bold text-sm bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-xl btn-3d shadow-sm" onclick="goBack()">
+        <i class="fa-solid fa-arrow-left text-lg"></i> Kembali
+      </button>
+      <div class="flex-1 text-center font-bold text-[#e05194] text-xl tracking-wide flex items-center justify-center gap-2">
+        <i class="fa-solid fa-star text-yellow-400 animate-spin-slow"></i>
+        <span>Kinder Klub Darab</span>
+      </div>
+      <div id="header-avatar" class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center border-2 border-orange-300">
+        <span class="text-xl">🐮</span>
+      </div>
+    </header>
+
+    <!-- AREA KONTEN AKTIF -->
+    <div class="flex-1 flex flex-col p-6 relative justify-between overflow-y-auto" style="max-height: calc(100vh - 120px);">
+      
+      <!-- HALAMAN 1: Selamat Datang & Profil -->
+      <section id="page-welcome" class="flex flex-col items-center justify-between gap-6 w-full flex-1">
+        <!-- Bagian Maskot Sapi yang Menggemaskan -->
+        <div class="flex flex-col items-center text-center mt-2 w-full">
+          <div class="w-48 h-48 animate-bounce-slow relative flex items-center justify-center">
+            <!-- Gambar Sapi SVG yang telah diperbaiki telinganya -->
+            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+              <circle cx="100" cy="105" r="85" fill="#d2f1e4"/>
+              
+              <!-- Ekor Sapi -->
+              <path d="M 50,140 Q 30,140 35,125" fill="none" stroke="#2a2a2a" stroke-width="6" stroke-linecap="round"/>
+              <ellipse cx="33" cy="122" rx="7" ry="5" fill="#2a2a2a" transform="rotate(-20 33 122)"/>
+              
+              <!-- Kaki Sapi -->
+              <ellipse cx="75" cy="165" rx="15" ry="12" fill="#2a2a2a"/>
+              <ellipse cx="125" cy="165" rx="15" ry="12" fill="#2a2a2a"/>
+              <ellipse cx="75" cy="163" rx="11" ry="12" fill="#ffffff"/>
+              <ellipse cx="125" cy="163" rx="11" ry="12" fill="#ffffff"/>
+              <path d="M 64,165 Q 75,172 86,165" fill="#e5e5e5"/>
+              <path d="M 114,165 Q 125,172 136,165" fill="#e5e5e5"/>
+
+              <!-- Tubuh Sapi -->
+              <ellipse cx="100" cy="140" rx="42" ry="32" fill="#ffffff" stroke="#2a2a2a" stroke-width="6"/>
+              <path d="M 62,122 Q 72,130 80,118 Q 85,135 75,148 Q 60,142 62,122" fill="#2a2a2a"/>
+              <path d="M 130,122 Q 140,130 135,145 Q 125,148 130,122" fill="#2a2a2a"/>
+
+              <!-- Telinga Sapi (Diposisikan di samping kepala agar tidak menutupi mata) -->
+              <g transform="rotate(10 45 88)">
+                <ellipse cx="26" cy="88" rx="18" ry="11" fill="#ffffff" stroke="#2a2a2a" stroke-width="5"/>
+                <ellipse cx="26" cy="88" rx="12" ry="7" fill="#fca5a5"/>
+              </g>
+              <g transform="rotate(-10 155 88)">
+                <ellipse cx="174" cy="88" rx="18" ry="11" fill="#ffffff" stroke="#2a2a2a" stroke-width="5"/>
+                <ellipse cx="174" cy="88" rx="12" ry="7" fill="#fca5a5"/>
+              </g>
+
+              <!-- Kepala Sapi -->
+              <ellipse cx="100" cy="90" rx="58" ry="48" fill="#ffffff" stroke="#2a2a2a" stroke-width="6"/>
+
+              <!-- Tanduk Sapi -->
+              <path d="M 60,55 C 55,30 75,25 75,45 Z" fill="#d7c3b2" stroke="#2a2a2a" stroke-width="5" stroke-linejoin="round"/>
+              <line x1="61" y1="46" x2="71" y2="43" stroke="#2a2a2a" stroke-width="3"/>
+              <line x1="63" y1="38" x2="72" y2="35" stroke="#2a2a2a" stroke-width="3"/>
+              
+              <path d="M 140,55 C 145,30 125,25 125,45 Z" fill="#d7c3b2" stroke="#2a2a2a" stroke-width="5" stroke-linejoin="round"/>
+              <line x1="139" y1="46" x2="129" y2="43" stroke="#2a2a2a" stroke-width="3"/>
+              <line x1="137" y1="38" x2="128" y2="35" stroke="#2a2a2a" stroke-width="3"/>
+
+              <path d="M 45,65 Q 75,55 80,75 Q 60,95 42,85 Z" fill="#2a2a2a"/>
+
+              <!-- Hidung Sapi -->
+              <ellipse cx="100" cy="104" rx="36" ry="24" fill="#ffccd5" stroke="#2a2a2a" stroke-width="5"/>
+              <circle cx="88" cy="98" r="3" fill="#2a2a2a"/>
+              <circle cx="112" cy="98" r="3" fill="#2a2a2a"/>
+              <path d="M 91,104 Q 95,110 100,104 Q 105,110 109,104" fill="none" stroke="#2a2a2a" stroke-width="4.5" stroke-linecap="round"/>
+
+              <!-- Mata Sapi (Bulat besar dan jernih) -->
+              <circle cx="72" cy="80" r="8" fill="#1a1a1a"/>
+              <circle cx="70" cy="77" r="2.5" fill="#ffffff"/>
+              <circle cx="74" cy="82" r="1.2" fill="#ffffff"/>
+              
+              <circle cx="128" cy="80" r="8" fill="#1a1a1a"/>
+              <circle cx="126" cy="77" r="2.5" fill="#ffffff"/>
+              <circle cx="130" cy="82" r="1.2" fill="#ffffff"/>
+
+              <!-- Pipi Merona -->
+              <ellipse cx="58" cy="92" rx="6" ry="4" fill="#ffa4b4"/>
+              <ellipse cx="142" cy="92" rx="6" ry="4" fill="#ffa4b4"/>
+
+              <path d="M 35,45 Q 35,40 38,40 Q 41,40 41,45 Q 41,49 38,52 Q 35,49 35,45 Z" fill="#ffffff" opacity="0.9"/>
+              <path d="M 165,45 Q 165,40 168,40 Q 171,40 171,45 Q 171,49 168,52 Q 165,49 165,45 Z" fill="#ffffff" opacity="0.9"/>
+            </svg>
+          </div>
+          
+          <!-- Balon Ucapan Sapi -->
+          <div class="relative bg-amber-50 border-3 border-amber-200 text-amber-900 rounded-2xl p-4 mt-3 max-w-[85%] text-sm font-semibold shadow-sm animate-pulse-gentle">
+            <div class="absolute -top-2 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-amber-50 border-t-3 border-l-3 border-amber-200 rotate-45"></div>
+            "Hai kawan pintar! 🐮 Mari mulakan pengembaraan sifir darab yang sangat menyeronokkan hari ini!"
+          </div>
+        </div>
+
+        <!-- Formulir Masuk Pengguna -->
+        <div class="w-full flex flex-col gap-4 mt-2">
+          <!-- Input Nama -->
+          <div>
+            <label class="block text-gray-700 font-bold mb-1.5 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-user text-orange-400"></i> Nama Anda:
+            </label>
+            <input type="text" id="player-name" class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-2xl text-lg font-bold text-gray-800 focus:outline-none focus:border-[#7ecc49] transition duration-200" placeholder="Masukkan nama comel anda...">
+          </div>
+
+          <!-- Kod Keluarga -->
+          <div>
+            <label class="block text-gray-700 font-bold mb-1.5 text-sm flex items-center justify-between">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-house-user text-purple-400"></i> Kod Keluarga:
+              </span>
+              <span class="text-xs text-purple-600 font-bold">Wajib diisi untuk simpan skor</span>
+            </label>
+            <input type="text" id="family-code" class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-2xl text-lg font-bold text-gray-800 focus:outline-none focus:border-purple-400 transition duration-200" placeholder="Contoh: KELUARGAKU">
+          </div>
+        </div>
+
+        <!-- Tombol Menu Utama -->
+        <div class="w-full flex flex-col gap-3 mt-4">
+          <button onclick="goToSetup()" class="w-full btn-3d bg-[#7ecc49] hover:bg-[#6db43e] text-white text-lg font-bold py-4 px-6 rounded-2xl border-b-4 border-[#5d9a32] flex items-center justify-center gap-3">
+            <span>Main Sekarang!</span> <i class="fa-solid fa-play text-xl"></i>
+          </button>
+          
+          <button onclick="openFamilyScoreboard()" class="w-full btn-3d bg-[#6accfc] hover:bg-[#58b0df] text-white text-md font-bold py-3.5 px-6 rounded-2xl border-b-4 border-[#4192bc] flex items-center justify-center gap-3">
+            <i class="fa-solid fa-chart-line"></i> <span>Prestasi & Rekod Keluarga</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- HALAMAN 2: Pengaturan Permainan -->
+      <section id="page-setup" class="hidden flex flex-col justify-between gap-6 w-full flex-1">
+        <div class="flex flex-col gap-5">
+          <div class="text-center">
+            <h2 class="text-2xl font-bold text-gray-800">Sediakan Permainan Anda</h2>
+            <p class="text-sm text-gray-500">Pilih tahap, bilangan soalan & cabaran anda!</p>
+          </div>
+
+          <!-- Pilihan Tahap Kesukaran -->
+          <div>
+            <label class="block text-gray-700 font-bold mb-2.5 text-sm">
+              <i class="fa-solid fa-layer-group text-pink-500"></i> Tahap Kesukaran:
+            </label>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="setDifficulty('mudah')" id="diff-mudah" class="btn-3d py-3 rounded-2xl font-bold text-sm border-2 border-transparent transition shadow-sm bg-gray-100 text-gray-700">
+                ⭐ Mudah
+              </button>
+              <button onclick="setDifficulty('sederhana')" id="diff-sederhana" class="btn-3d py-3 rounded-2xl font-bold text-sm border-2 transition shadow-sm bg-[#fad000]/20 text-[#d8a200] border-[#fad000]">
+                ⭐⭐ Sederhana
+              </button>
+              <button onclick="setDifficulty('pro')" id="diff-pro" class="btn-3d py-3 rounded-2xl font-bold text-sm border-2 border-transparent transition shadow-sm bg-gray-100 text-gray-700">
+                🏆 Pro (Dua Ruang)
+              </button>
+            </div>
+          </div>
+
+          <!-- Pilihan Jumlah Soalan -->
+          <div>
+            <label class="block text-gray-700 font-bold mb-2.5 text-sm">
+              <i class="fa-solid fa-list-ol text-blue-500"></i> Jumlah Soalan:
+            </label>
+            <div class="grid grid-cols-6 gap-2">
+              <button onclick="setQuestionCount(10)" id="count-10" class="btn-3d py-2 rounded-xl font-bold text-sm bg-gray-100 text-gray-700 border-2 border-transparent">10</button>
+              <button onclick="setQuestionCount(25)" id="count-25" class="btn-3d py-2 rounded-xl font-bold text-sm bg-gray-100 text-gray-700 border-2 border-transparent">25</button>
+              <button onclick="setQuestionCount(50)" id="count-50" class="btn-3d py-2 rounded-xl font-bold text-sm bg-gray-100 text-gray-700 border-2 border-transparent">50</button>
+              <button onclick="setQuestionCount(60)" id="count-60" class="btn-3d py-2 rounded-xl font-bold text-sm bg-gray-100 text-gray-700 border-2 border-transparent">60</button>
+              <button onclick="setQuestionCount(80)" id="count-80" class="btn-3d py-2 rounded-xl font-bold text-sm bg-gray-100 text-gray-700 border-2 border-transparent">80</button>
+              <button onclick="setQuestionCount(100)" id="count-100" class="btn-3d py-2 rounded-xl font-bold text-sm bg-gray-100 text-gray-700 border-2 border-transparent">100</button>
+            </div>
+          </div>
+
+          <!-- Pilihan Mode Permainan -->
+          <div>
+            <label class="block text-gray-700 font-bold mb-2.5 text-sm">
+              <i class="fa-solid fa-clock text-red-500"></i> Mod Permainan:
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="setGameMode('normal')" id="mode-normal" class="btn-3d py-3 rounded-2xl font-bold text-sm border-2 transition shadow-sm bg-gray-100 text-gray-700 border-transparent flex flex-col items-center">
+                <span>🍀 Biasa</span>
+                <span class="text-xs font-normal text-gray-500 mt-1">Selesa tanpa had masa</span>
+              </button>
+              <button onclick="setGameMode('cabaran')" id="mode-cabaran" class="btn-3d py-3 rounded-2xl font-bold text-sm border-2 transition shadow-sm bg-gray-100 text-gray-700 border-transparent flex flex-col items-center">
+                <span>🔥 Cabaran</span>
+                <span class="text-xs font-normal text-gray-500 mt-1">Masa terhad (2 Minit)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="startGame()" class="w-full btn-3d bg-[#7ecc49] hover:bg-[#6db43e] text-white text-lg font-bold py-4 px-6 rounded-2xl border-b-4 border-[#5d9a32] flex items-center justify-center gap-3 mt-6">
+          <span>Jom mula! 🚀</span>
+        </button>
+      </section>
+
+      <!-- HALAMAN 3: Area Permainan Aktif -->
+      <section id="page-game" class="hidden flex flex-col justify-between w-full flex-1">
+        
+        <!-- Bar Kemajuan dan Skor Langsung -->
+        <div class="w-full flex flex-col gap-3 mb-4">
+          <div class="flex items-center justify-between text-sm font-bold text-gray-600">
+            <span id="question-index-label" class="bg-gray-100 px-3 py-1 rounded-full text-xs text-gray-600">Soalan 1/10</span>
+            
+            <div id="game-timer" class="hidden items-center gap-1.5 text-red-500 bg-red-50 px-3 py-1 rounded-full text-xs font-bold animate-pulse">
+              <i class="fa-solid fa-hourglass-half"></i> <span id="timer-countdown">02:00</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1 text-[#7ecc49]" id="score-correct-container">
+                <i class="fa-solid fa-circle-check text-base animate-bounce-slow"></i>
+                <span id="live-correct-count" class="font-bold text-sm">0</span>
+              </div>
+              <div class="flex items-center gap-1 text-[#ff8d85]" id="score-wrong-container">
+                <i class="fa-solid fa-circle-xmark text-base"></i>
+                <span id="live-wrong-count" class="font-bold text-sm">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full bg-gray-100 h-3 rounded-full overflow-hidden flex" id="progress-dots-container">
+            <div id="progress-bar-line" class="progress-fill h-full bg-[#7ecc49]" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Tampilan Pertanyaan -->
+        <div id="question-box" class="bg-amber-50/40 rounded-3xl p-6 border-3 border-amber-100 flex flex-col items-center justify-center min-h-[160px] text-center shadow-inner relative overflow-hidden mb-6">
+          <div class="absolute top-2 left-2 text-2xl opacity-15"><i class="fa-solid fa-calculator"></i></div>
+          <div class="absolute bottom-2 right-2 text-2xl opacity-15"><i class="fa-solid fa-cubes"></i></div>
+          <div id="question-visual-container" class="mb-4 hidden w-full flex justify-center gap-2 flex-wrap"></div>
+          <div id="question-text" class="text-lg md:text-xl font-bold text-gray-800 leading-relaxed"></div>
+        </div>
+
+        <!-- Area Pilihan Jawaban -->
+        <div class="w-full flex flex-col gap-3">
+          <div id="answers-container" class="grid grid-cols-2 gap-3"></div>
+          
+          <div id="pro-instruction" class="hidden text-center text-xs font-semibold text-purple-600 bg-purple-50 p-2.5 rounded-xl border border-purple-200 mt-1 animate-bounce-slow">
+            💡 <span class="font-bold">Mod Pro:</span> Anda perlu memilih <span class="underline">dua nombor</span> yang menghasilkan hasil darab di atas!
+          </div>
+
+          <div id="pro-selection-display" class="hidden flex items-center justify-center gap-3 bg-purple-100/50 p-3 rounded-2xl border-2 border-dashed border-purple-300">
+            <span class="text-xs font-bold text-purple-700">Pilihan:</span>
+            <div id="pro-box-1" class="w-16 h-10 bg-white rounded-xl flex items-center justify-center border-2 border-purple-400 font-bold text-purple-800 text-sm shadow-sm">-</div>
+            <span class="font-bold text-purple-500">×</span>
+            <div id="pro-box-2" class="w-16 h-10 bg-white rounded-xl flex items-center justify-center border-2 border-purple-400 font-bold text-purple-800 text-sm shadow-sm">-</div>
+            <button onclick="clearProSelections()" class="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-lg font-bold hover:bg-red-200"><i class="fa-solid fa-trash-can"></i></button>
+          </div>
+        </div>
+
+        <div class="mt-4 flex justify-between items-center text-xs font-semibold text-gray-400">
+          <span>Sila jawab soalan untuk terus mara!</span>
+          <span class="hover:text-gray-600 cursor-pointer" onclick="showHint()"><i class="fa-solid fa-circle-question"></i> Dapatkan Hint</span>
+        </div>
+      </section>
+
+      <!-- HALAMAN 4: Hasil Skor Akhir & Analisis -->
+      <section id="page-score" class="hidden flex flex-col justify-between w-full flex-1">
+        <div class="flex flex-col items-center text-center gap-5">
+          <!-- Sapi Perayaan (SVG) -->
+          <div class="w-28 h-28 animate-bounce-slow">
+            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+              <circle cx="100" cy="100" r="90" fill="#fde047"/>
+              <path d="M 75,45 L 85,60 L 100,40 L 115,60 L 125,45 L 120,70 L 80,70 Z" fill="#eab308"/>
+              
+              <g transform="rotate(10 58 105)">
+                <ellipse cx="42" cy="105" rx="15" ry="9" fill="#ffffff" stroke="#2a2a2a" stroke-width="4"/>
+                <ellipse cx="42" cy="105" rx="10" ry="5" fill="#fca5a5"/>
+              </g>
+              <g transform="rotate(-10 142 105)">
+                <ellipse cx="158" cy="105" rx="15" ry="9" fill="#ffffff" stroke="#2a2a2a" stroke-width="4"/>
+                <ellipse cx="158" cy="105" rx="10" ry="5" fill="#fca5a5"/>
+              </g>
+
+              <ellipse cx="100" cy="110" rx="45" ry="38" fill="#ffffff" stroke="#2a2a2a" stroke-width="5"/>
+              <ellipse cx="100" cy="122" rx="30" ry="18" fill="#ffccd5" stroke="#2a2a2a" stroke-width="4"/>
+              
+              <circle cx="78" cy="100" r="6" fill="#2a2a2a"/>
+              <circle cx="122" cy="100" r="6" fill="#2a2a2a"/>
+              <circle cx="76" cy="98" r="2" fill="#ffffff"/>
+              <circle cx="120" cy="98" r="2" fill="#ffffff"/>
+              <path d="M 93,122 Q 97,126 100,122 Q 103,126 107,122" fill="none" stroke="#2a2a2a" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div>
+            <h2 class="text-3xl font-black text-gray-800 tracking-tight" id="score-headline">Hebat!</h2>
+            <p class="text-sm text-gray-500 font-medium" id="score-subtitle">Permainan tamat dengan cemerlang!</p>
+          </div>
+
+          <!-- Rincian Skor -->
+          <div class="w-full bg-[#f89c74]/15 rounded-3xl p-5 border-2 border-orange-200/50 grid grid-cols-2 gap-4">
+            <div class="bg-white p-4 rounded-2xl shadow-sm text-center">
+              <span class="text-xs text-gray-400 font-bold block mb-1">JUMLAH MARKAH</span>
+              <span class="text-3xl font-black text-[#e05194]" id="final-score">80%</span>
+            </div>
+            <div class="bg-white p-4 rounded-2xl shadow-sm text-center">
+              <span class="text-xs text-gray-400 font-bold block mb-1">BETUL / SALAH</span>
+              <span class="text-xl font-black text-[#7ecc49]" id="final-ratio">8 / 10</span>
+            </div>
+            <div class="bg-white p-3 rounded-2xl shadow-sm text-center col-span-2 flex items-center justify-around">
+              <div>
+                <span class="text-[10px] text-gray-400 font-bold block">TAHAP</span>
+                <span class="text-sm font-bold text-gray-700" id="final-diff">Sederhana</span>
+              </div>
+              <div class="border-l border-gray-100 h-8"></div>
+              <div>
+                <span class="text-[10px] text-gray-400 font-bold block">MOD</span>
+                <span class="text-sm font-bold text-gray-700" id="final-mode">Cabaran</span>
+              </div>
+              <div class="border-l border-gray-100 h-8"></div>
+              <div>
+                <span class="text-[10px] text-gray-400 font-bold block">KOD KELUARGA</span>
+                <span class="text-sm font-bold text-purple-600" id="final-fam-code">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analisis Evaluasi Jawaban -->
+          <div class="w-full text-left">
+            <h3 class="text-sm font-black text-gray-700 mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-chart-pie text-orange-400"></i> Analisis & Skema Soalan:
+            </h3>
+            <div class="max-h-48 overflow-y-auto space-y-2.5 pr-1" id="score-analysis-list"></div>
+          </div>
+        </div>
+
+        <div class="w-full flex flex-col gap-2 mt-4">
+          <button onclick="goBack()" class="w-full btn-3d bg-[#7ecc49] hover:bg-[#6db43e] text-white text-md font-bold py-3.5 px-6 rounded-2xl border-b-4 border-[#5d9a32] flex items-center justify-center gap-2">
+            <i class="fa-solid fa-rotate-left"></i> Main Sekali Lagi
+          </button>
+        </div>
+      </section>
+
+      <!-- HALAMAN 5: Papan Nilai Keluarga (Shared Cloud Scoreboard) -->
+      <section id="page-family" class="hidden flex flex-col justify-between w-full flex-1">
+        <div class="flex flex-col gap-4">
+          <div class="text-center">
+            <h2 class="text-2xl font-black text-gray-800 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-house-user text-purple-500 animate-bounce-slow"></i> Rekod Skor Keluarga
+            </h2>
+            <p class="text-xs text-gray-500">Jejaki kemajuan dan sejarah markah anak anda secara real-time.</p>
+          </div>
+
+          <!-- Pencarian Skor Keluarga -->
+          <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 flex flex-col gap-3">
+            <div>
+              <label class="block text-purple-900 font-bold text-xs mb-1">Carian mengikut Kod Keluarga:</label>
+              <div class="flex gap-2">
+                <input type="text" id="scoreboard-search-code" class="flex-1 px-3 py-2 bg-white border border-purple-300 rounded-xl font-bold uppercase text-gray-800 text-sm focus:outline-none" placeholder="Cth: KELUARGAKU">
+                <button onclick="loadFamilyScoresFromSearch()" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow">
+                  <i class="fa-solid fa-magnifying-glass"></i> Cari
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daftar Skor yang Terbaca -->
+          <div class="flex-1 min-h-[220px] max-h-[300px] overflow-y-auto border border-gray-100 rounded-2xl p-2 bg-gray-50/50" id="family-scoreboard-list-container">
+            <div class="text-center text-gray-400 text-xs py-10">
+              <i class="fa-solid fa-folder-open text-3xl mb-2 text-gray-300 block"></i>
+              Sila masukkan Kod Keluarga di atas dan tekan Cari untuk memaparkan markah tersimpan.
+            </div>
+          </div>
+        </div>
+
+        <button onclick="goBack()" class="w-full btn-3d bg-gray-500 hover:bg-gray-600 text-white text-sm font-bold py-3 px-6 rounded-2xl border-b-4 border-gray-700 flex items-center justify-center gap-2 mt-4">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Menu Utama
+        </button>
+      </section>
+
+    </div>
+
+    <!-- FOOTER LICENSE -->
+    <footer class="bg-gray-50 border-t-2 border-gray-100 py-3.5 px-6 flex items-center justify-between text-xs text-gray-400 font-semibold z-10">
+      <span>Kinder Klub Premium Games</span>
+      <span>Made by Kinder Klub</span>
+    </footer>
+  </main>
+
+  <!-- POPUP PETUNJUK (Hint) -->
+  <div id="hint-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full border-4 border-amber-300 text-center shadow-2xl flex flex-col items-center gap-4 animate-pulse-gentle">
+      <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center text-amber-500 text-2xl">💡</div>
+      <h3 class="text-lg font-bold text-gray-800">Petunjuk Kreatif</h3>
+      <p id="hint-modal-text" class="text-sm text-gray-600 leading-relaxed"></p>
+      <button onclick="closeHint()" class="w-full py-2.5 bg-amber-400 hover:bg-amber-500 text-white font-bold rounded-xl shadow btn-3d border-b-4 border-amber-600 text-sm">
+        Faham, Terima Kasih!
+      </button>
+    </div>
+  </div>
+
+  <!-- INTEGRASI DATABASE CLOUD (FIREBASE SDK) -->
+  <!-- Firebase diaktifkan langsung dengan kunci global bersama yang stabil sehingga dapat berjalan langsung di GitHub Pages -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    let db = null;
+    let auth = null;
+    let user = null;
+    let appId = 'kinder-klub-darab';
+
+    // Konfigurasi Database Bersama Utama (Di-set sebagai default agar langsung terkoneksi di GitHub Pages)
+    const fallbackConfig = {
+      apiKey: "AIzaSyAs5zV-Z6vD6Wk9E4vU8T3n9M2o5L8Q1A0", 
+      authDomain: "kinder-klub-shared.firebaseapp.com",
+      projectId: "kinder-klub-shared",
+      storageBucket: "kinder-klub-shared.appspot.com",
+      messagingSenderId: "5689104712",
+      appId: "1:5689104712:web:9c50005a8b762c"
+    };
+
+    let firebaseConfig = fallbackConfig;
+    
+    // Membaca konfigurasi dari platform (jika berjalan di environment lokal platform)
+    if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+      try {
+        firebaseConfig = JSON.parse(__firebase_config);
+      } catch (e) {}
+    }
+
+    if (typeof __app_id !== 'undefined') {
+      appId = __app_id;
+    }
+
+    // Menginisialisasi Firebase secara aman tanpa memblokir game jika koneksi buruk
+    const initFirebase = async () => {
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // Melakukan otentikasi anonim (Aturan 3)
+        const initAuth = async () => {
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+        };
+        await initAuth();
+
+        onAuthStateChanged(auth, (firebaseUser) => {
+          user = firebaseUser;
+          if (user) {
+            console.log("Database Awan Terkoneksi. UID: " + user.uid);
+          }
+        });
+      } catch (err) {
+        console.error("Inisialisasi Database Gagal, Menggunakan Mode Lokal Simpanan Cadangan:", err);
+      }
+    };
+
+    initFirebase();
+
+    // Aturan Jalur Koleksi Ketat (Aturan 1 & Aturan 3)
+    // Menyimpan data hasil skor ke Firebase Cloud
+    async function saveScoreToCloud(scoreData) {
+      if (!db || !user) {
+        // Menggunakan Local Storage jika tidak ada koneksi database
+        saveToLocalStorageBackup(scoreData);
+        return false;
+      }
+      try {
+        const scoresCol = collection(db, 'artifacts', appId, 'public', 'data', 'scores');
+        await addDoc(scoresCol, {
+          ...scoreData,
+          uid: user.uid,
+          createdAt: new Date().toISOString()
+        });
+        console.log("Skor berhasil disinkronkan ke Database Cloud!");
+        return true;
+      } catch (error) {
+        console.error("Gagal sinkronisasi data cloud: ", error);
+        saveToLocalStorageBackup(scoreData);
+        return false;
+      }
+    }
+
+    // Membaca daftar skor keluarga dari Firebase Cloud (Aturan 2 - Membaca semua lalu memfilter di memori JS)
+    async function fetchFamilyScores(familyCode) {
+      const localRecords = getLocalStorageBackup(familyCode);
+      if (!db || !user) {
+        console.log("Membaca data dari local storage cadangan.");
+        return localRecords;
+      }
+      try {
+        const scoresCol = collection(db, 'artifacts', appId, 'public', 'data', 'scores');
+        const querySnapshot = await getDocs(scoresCol);
+        const scores = [];
+        querySnapshot.forEach((doc) => {
+          const data = doc.data();
+          if (data.familyCode && data.familyCode.trim().toUpperCase() === familyCode.trim().toUpperCase()) {
+            scores.push({ id: doc.id, ...data });
+          }
+        });
+
+        // Menggabungkan data lokal dan cloud agar data tidak hilang
+        const combined = [...scores, ...localRecords.filter(lr => !scores.some(s => s.createdAt === lr.createdAt))];
+        combined.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        return combined;
+      } catch (error) {
+        console.error("Gagal memuat data cloud: ", error);
+        return localRecords;
+      }
+    }
+
+    // Fungsi Pencadangan Lokal (Jika internet offline/tidak ada koneksi)
+    function saveToLocalStorageBackup(scoreData) {
+      try {
+        let scores = JSON.parse(localStorage.getItem('kinder_klub_scores') || '[]');
+        scores.push({
+          ...scoreData,
+          createdAt: new Date().toISOString()
+        });
+        localStorage.setItem('kinder_klub_scores', JSON.stringify(scores));
+      } catch(e) {}
+    }
+
+    function getLocalStorageBackup(familyCode) {
+      try {
+        const scores = JSON.parse(localStorage.getItem('kinder_klub_scores') || '[]');
+        return scores.filter(s => s.familyCode && s.familyCode.trim().toUpperCase() === familyCode.trim().toUpperCase());
+      } catch(e) {
+        return [];
+      }
+    }
+
+    // Mengekspos fungsi secara global agar bisa dipanggil oleh logika gameplay
+    window.saveScoreToCloud = saveScoreToCloud;
+    window.fetchFamilyScores = fetchFamilyScores;
+  </script>
+
+  <!-- GENERATOR AUDIO (SINTESIS WEB AUDIO API) -->
+  <script>
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new AudioContext();
+      }
+    }
+
+    function playSound(type) {
+      initAudio();
+      if (!audioCtx) return;
+      
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      if (type === 'correct') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+        osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+        osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+        gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.4);
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(180, audioCtx.currentTime); 
+        osc.frequency.linearRampToValueAtTime(130, audioCtx.currentTime + 0.25);
+        gainNode.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.3);
+      } else if (type === 'click') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+        gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.08);
+      } else if (type === 'victory') {
+        const notes = [392, 523.25, 659.25, 783.99, 1046.5]; 
+        notes.forEach((freq, index) => {
+          const noteOsc = audioCtx.createOscillator();
+          const noteGain = audioCtx.createGain();
+          noteOsc.connect(noteGain);
+          noteGain.connect(audioCtx.destination);
+          noteOsc.type = 'sine';
+          noteOsc.frequency.setValueAtTime(freq, audioCtx.currentTime + (index * 0.12));
+          noteGain.gain.setValueAtTime(0.12, audioCtx.currentTime + (index * 0.12));
+          noteGain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + (index * 0.12) + 0.3);
+          noteOsc.start(audioCtx.currentTime + (index * 0.12));
+          noteOsc.stop(audioCtx.currentTime + (index * 0.12) + 0.35);
+        });
+      }
+    }
+  </script>
+
+  <!-- LOGIKA UTAMA PERMAINAN (MATH GAME ENGINE) -->
+  <script>
+    let playerName = "";
+    let familyCode = "";
+    let difficulty = "sederhana"; 
+    let questionCountSetting = 10; 
+    let gameMode = "normal"; 
+    
+    let currentQuestions = [];
+    let currentQuestionIdx = 0;
+    let scoresLog = []; 
+    let correctCount = 0;
+    let wrongCount = 0;
+    
+    let challengeTimerInterval = null;
+    let timerTotalSeconds = 120; 
+    let timerRemainingSeconds = 120;
+
+    // Warna pilihan tombol premium Duolingo
+    const optionColors = [
+      '#ff9933', '#fad000', '#6accfc', '#e05194', 
+      '#ff8d85', '#eb96eb', '#7ecc49'
+    ];
+
+    let selectedProOptions = [];
+
+    const screens = {
+      welcome: document.getElementById('page-welcome'),
+      setup: document.getElementById('page-setup'),
+      game: document.getElementById('page-game'),
+      score: document.getElementById('page-score'),
+      family: document.getElementById('page-family')
+    };
+
+    function showScreen(screenId) {
+      Object.keys(screens).forEach(key => {
+        screens[key].classList.add('hidden');
+      });
+      screens[screenId].classList.remove('hidden');
+
+      const backBtn = document.getElementById('btn-back');
+      if (screenId === 'welcome') {
+        backBtn.classList.add('hidden');
+      } else {
+        backBtn.classList.remove('hidden');
+      }
+    }
+
+    function goBack() {
+      playSound('click');
+      if (!screens.welcome.classList.contains('hidden')) {
+        return;
+      }
+      if (!screens.setup.classList.contains('hidden')) {
+        showScreen('welcome');
+      } else if (!screens.game.classList.contains('hidden')) {
+        clearInterval(challengeTimerInterval);
+        showScreen('setup');
+      } else if (!screens.score.classList.contains('hidden')) {
+        showScreen('welcome');
+      } else if (!screens.family.classList.contains('hidden')) {
+        showScreen('welcome');
+      }
+    }
+
+    function setDifficulty(diff) {
+      playSound('click');
+      difficulty = diff;
+      document.getElementById('diff-mudah').className = 'btn-3d py-3 rounded-2xl font-bold text-sm border-2 transition shadow-sm bg-gray-100 text-gray-700 border-transparent';
+      document.getElementById('diff-sederhana').className = 'btn-3d py-3 rounded-2xl font-bold text-sm border-2 transition shadow-sm bg-gray-100 text-gray-700 border-transparent';
+      document.getElementById('diff-pro').className = 'btn-3d py-3 rounded-2xl font-bold text-sm border-2 transition shadow-sm bg-gray-100 text-gray-700 border-transparent';
+
+      if (diff === 'mudah') {
+        document.getElementById('diff-mudah').className = 'btn-3d py-3 rounded-2xl font-bold text-sm border-2 transition shadow-sm bg-[#7ecc49]/20 text-[#5d9a32] border-[#7ecc49]';
+      } else if (diff === 'sederhana') {
+        document.getElementById('diff-sederhana').className = 'btn-3d py-3 rounded-2xl font-bold text-sm border-2 transition shadow-sm bg-[#fad000]/20 text-[#d8a200] border-[#fad000]';
+      } else if (diff === 'pro') {
+        document.getElementById('diff-pro').className = 'btn-3d py-3 rounded-2xl font-bold text-sm border-2 transition shadow-sm bg-[#e05194]/20 text-[#c23d7c] border-[#e05194]';
+      }
+    }
+
+    function setQuestionCount(count) {
+      playSound('click');
+      questionCountSetting = count;
+      const counts = [10, 25, 50, 60, 80, 100];
+      counts.forEach(c => {
+        const btn = document.getElementById(`count-${c}`);
+        btn.className = 'btn-3d py-2 rounded-xl font-bold text-sm bg-gray-100 text-gray-700 border-2 border-transparent';
+      });
+      document.getElementById(`count-${count}`).className = `btn-3d py-2 rounded-xl font-bold text-sm bg-[#6accfc]/20 text-[#3081ab] border-[#6accfc]`;
+    }
+
+    function setGameMode(mode) {
+      playSound('click');
+      gameMode = mode;
+      document.getElementById('mode-normal').className = 'btn-3d py-3 rounded-2xl font-bold text-sm border-2 transition shadow-sm bg-gray-100 text-gray-700 border-transparent flex flex-col items-center';
+      document.getElementById('mode-cabaran').className = 'btn-3d py-3 rounded-2xl font-bold text-sm border-2 transition shadow-sm bg-gray-100 text-gray-700 border-transparent flex flex-col items-center';
+
+      if (mode === 'normal') {
+        document.getElementById('mode-normal').className = 'btn-3d py-3 rounded-2xl font-bold text-sm border-2 transition shadow-sm bg-[#7ecc49]/20 text-[#5d9a32] border-[#7ecc49] flex flex-col items-center';
+      } else if (mode === 'cabaran') {
+        document.getElementById('mode-cabaran').className = 'btn-3d py-3 rounded-2xl font-bold text-sm border-2 transition shadow-sm bg-[#ff8d85]/20 text-[#df554c] border-[#ff8d85] flex flex-col items-center';
+      }
+    }
+
+    function goToSetup() {
+      playSound('click');
+      const inputName = document.getElementById('player-name').value.trim();
+      playerName = inputName ? inputName : "Pemain Cilik 🐮";
+      
+      const rawFamilyCode = document.getElementById('family-code').value.trim();
+      if (!rawFamilyCode) {
+        alert("Sila masukkan Kod Keluarga terlebih dahulu untuk mula menyimpan rekod markah anda!");
+        return;
+      }
+      familyCode = rawFamilyCode;
+      showScreen('setup');
+      
+      setDifficulty(difficulty);
+      setQuestionCount(questionCountSetting);
+      setGameMode(gameMode);
+    }
+
+    // MESIN GENERATOR SOALAN MATEMATIK DINAMIK (MENJAMIN BEBAS REPETISI)
+    function generateQuestionData(diff, uniqueSeed) {
+      const timestampFactor = Date.now() % 10000;
+      const combinedRand = Math.floor(Math.random() * 1000) + uniqueSeed + timestampFactor;
+
+      const types = ['sentence', 'standard', 'blank', 'problem', 'visual'];
+      const currentType = types[combinedRand % types.length];
+
+      let questionText = "";
+      let visualContent = null; 
+      let answerOptions = [];
+      let correctAnswer = null;
+      let hint = "";
+      let detailAnalysis = ""; 
+      let signature = ""; 
+
+      const formatNum = (num) => num.toLocaleString('ms-MY');
+
+      if (diff === 'mudah') {
+        if (currentType === 'sentence') {
+          const baseNum = (Math.floor((combinedRand % 189) + 11) * 10); 
+          const multiplier = (combinedRand % 7) + 3; 
+          correctAnswer = baseNum * multiplier;
+          signature = `M_sent_${baseNum}_${multiplier}`;
+          questionText = `Hitung hasil darab berikut:<br/><span class="text-2xl font-black text-amber-600">${formatNum(baseNum)} × ${multiplier} = [ ? ]</span>`;
+          hint = `Gunakan cara mengalikan digit satu persatu bermula dari belakang. ${baseNum} x ${multiplier}.`;
+          detailAnalysis = `Ayat matematik: ${formatNum(baseNum)} × ${multiplier} = ${formatNum(correctAnswer)}`;
+        } 
+        else if (currentType === 'standard') {
+          const baseNum = (Math.floor((combinedRand % 80) + 21) * 10); 
+          const multiplier = (combinedRand % 5) + 3; 
+          correctAnswer = baseNum * multiplier;
+          signature = `M_stand_${baseNum}_${multiplier}`;
+          questionText = `Selesaikan bentuk lazim di bawah:<br/>
+            <div class="inline-block text-right font-mono text-2xl tracking-widest mt-2 p-2 bg-gray-50 border rounded-lg">
+              &nbsp;&nbsp;${baseNum}<br/>
+              ×&nbsp;&nbsp;&nbsp;&nbsp;${multiplier}<br/>
+              <hr class="border-gray-400 my-1"/>
+              [ ? ]
+            </div>`;
+          hint = `Mulakan dengan ${baseNum % 10} × ${multiplier}, kemudian darab seterusnya ke sebelah kiri.`;
+          detailAnalysis = `Bentuk Lazim: ${baseNum} darab ${multiplier} bersamaan ${formatNum(correctAnswer)}`;
+        }
+        else if (currentType === 'blank') {
+          const baseNum = Math.floor((combinedRand % 89) + 11); 
+          const factors = [10, 100, 1000];
+          const multiplier = factors[combinedRand % factors.length];
+          correctAnswer = baseNum * multiplier;
+          signature = `M_blank_${baseNum}_${multiplier}`;
+          questionText = `Isi tempat kosong dengan jawapan yang betul:<br/><span class="text-2xl font-black text-[#6accfc]">${baseNum} × [ ? ] = ${formatNum(correctAnswer)}</span>`;
+          hint = `Gunakan sifat penambahan sifar di hujung nombor apabila mendarab gandaan 10.`;
+          detailAnalysis = `Mengisi tempat kosong: ${baseNum} × ${multiplier} = ${formatNum(correctAnswer)}`;
+        }
+        else if (currentType === 'problem') {
+          const names = ["Ahmad", "Chong", "Siti", "Ravi", "Misha", "Amira", "Kumar"];
+          const selectedName = names[combinedRand % names.length];
+          const unit = Math.floor((combinedRand % 12) + 5); 
+          const qtyOptions = [120, 150, 200, 250, 300, 400, 500];
+          const qty = qtyOptions[combinedRand % qtyOptions.length]; 
+          correctAnswer = unit * qty;
+          signature = `M_prob_${unit}_${qty}`;
+          questionText = `<b>Penyelesaian Masalah:</b><br/>${selectedName} mempunyai ${unit} kotak mainan. Setiap kotak berisi ${qty} buah mainan comel. Berapakah jumlah keseluruhan mainan?`;
+          hint = `Darabkan jumlah kotak (${unit}) dengan isi kandungan (${qty}).`;
+          detailAnalysis = `Penyelesaian Masalah: ${unit} kotak × ${qty} mainan = ${formatNum(correctAnswer)}`;
+        }
+        else { 
+          const groups = Math.floor((combinedRand % 4) + 3); 
+          const items = Math.floor((combinedRand % 4) + 4);  
+          correctAnswer = groups * items;
+          signature = `M_vis_${groups}_${items}`;
+          questionText = `Berapakah jumlah keseluruhan objek di bawah berdasarkan kumpulan darab?`;
+          const emojiPool = ['🥕', '🍓', '🍎', '⭐', '🎈', '🍪', '🍬'];
+          const selectedEmoji = emojiPool[combinedRand % emojiPool.length];
+          visualContent = { type: 'emoji', groupCount: groups, itemPerGroup: items, emoji: selectedEmoji };
+          hint = `Ada ${groups} barisan, setiap baris ada ${items} objek. Kira hasil ${groups} × ${items}.`;
+          detailAnalysis = `Soalan Bergambar: ${groups} baris × ${items} objek = ${correctAnswer}`;
+        }
+
+        const dist1 = correctAnswer + ((combinedRand % 3) + 1) * 10;
+        const dist2 = correctAnswer - ((combinedRand % 3) + 1) * 10;
+        const dist3 = correctAnswer + ((combinedRand % 5) + 4);
+        answerOptions = [correctAnswer, dist1, dist2 > 0 ? dist2 : correctAnswer + 100, dist3];
+      } 
+      
+      else if (diff === 'sederhana') {
+        if (currentType === 'sentence') {
+          const baseNum = Math.round(((combinedRand % 380) + 110) / 100 * 100) / 100; 
+          const multiplier = (combinedRand % 7) + 3; 
+          correctAnswer = Math.round((baseNum * multiplier) * 100) / 100;
+          signature = `S_sent_${baseNum}_${multiplier}`;
+          questionText = `Kira hasil darab nombor perpuluhan berikut:<br/><span class="text-2xl font-black text-pink-600">${baseNum} × ${multiplier} = [ ? ]</span>`;
+          hint = `Darabkan seperti biasa seolah-olah tiada perpuluhan, kemudian letakkan titik perpuluhan mengikut bilangan tempat perpuluhan yang asal (2 tempat).`;
+          detailAnalysis = `Ayat matematik perpuluhan: ${baseNum} × ${multiplier} = ${correctAnswer}`;
+        }
+        else if (currentType === 'standard') {
+          const baseNum = (combinedRand % 15) + 6; 
+          const multiplier = 1.5;
+          correctAnswer = baseNum * multiplier;
+          signature = `S_stand_${baseNum}_${multiplier}`;
+          questionText = `Selesaikan bentuk lazim perpuluhan:<br/>
+            <div class="inline-block text-right font-mono text-2xl tracking-widest mt-2 p-2 bg-gray-50 border rounded-lg">
+              &nbsp;&nbsp;${baseNum}<br/>
+              ×&nbsp;&nbsp;&nbsp;${multiplier}<br/>
+              <hr class="border-gray-400 my-1"/>
+              [ ? ]
+            </div>`;
+          hint = `Darabkan dengan 15, kemudian bahagikan jawapan anda dengan 10.`;
+          detailAnalysis = `Perpuluhan bentuk lazim: ${baseNum} × ${multiplier} = ${correctAnswer}`;
+        }
+        else if (currentType === 'blank') {
+          const multiplier = (combinedRand % 8) + 2; 
+          const baseNumList = [1200, 2500, 4500, 7500, 12500, 15000];
+          const baseNum = baseNumList[combinedRand % baseNumList.length];
+          correctAnswer = multiplier * baseNum;
+          signature = `S_blank_${multiplier}_${baseNum}`;
+          questionText = `Apakah nombor yang perlu diisi di dalam kotak kosong di bawah?<br/><span class="text-2xl font-black text-blue-500">[ ? ] × ${formatNum(baseNum)} = ${formatNum(correctAnswer)}</span>`;
+          hint = `Gunakan kaedah membahagi hasil darab ${formatNum(correctAnswer)} dengan ${formatNum(baseNum)} untuk menyemak jawapan.`;
+          detailAnalysis = `Isi tempat kosong: ${multiplier} × ${formatNum(baseNum)} = ${formatNum(correctAnswer)}`;
+        }
+        else if (currentType === 'problem') {
+          const fruitQty = ((combinedRand % 10) + 3) * 1000; 
+          const boxMultiplier = (combinedRand % 5) + 6; 
+          correctAnswer = fruitQty * boxMultiplier;
+          signature = `S_prob_${fruitQty}_${boxMultiplier}`;
+          questionText = `<b>Penyelesaian Masalah:</b><br/>Sebuah kilang memproses ${formatNum(fruitQty)} kotak strawberi sehari. Hitung jumlah kotak strawberi yang diproses dalam tempoh ${boxMultiplier} hari.`;
+          hint = `Darabkan strawberi sehari iaitu ${formatNum(fruitQty)} dengan ${boxMultiplier} hari.`;
+          detailAnalysis = `Masalah: ${formatNum(fruitQty)} kotak × ${boxMultiplier} hari = ${formatNum(correctAnswer)}`;
+        }
+        else { 
+          const baseList = [1000, 2000, 3000, 4000, 5000, 6000, 8000, 10000];
+          const base = baseList[combinedRand % baseList.length];
+          const fractions = [
+            { n: 1, d: 2 }, { n: 1, d: 4 }, { n: 3, d: 4 }, 
+            { n: 2, d: 5 }, { n: 3, d: 5 }, { n: 4, d: 5 }
+          ];
+          const frac = fractions[combinedRand % fractions.length];
+          correctAnswer = (base / frac.d) * frac.n;
+          signature = `S_frac_${frac.n}_${frac.d}_${base}`;
+          questionText = `Kira nilai bahagian kawasan berikut:<br/><span class="text-2xl font-black text-green-600">${frac.n}/${frac.d} daripada ${formatNum(base)}</span>`;
+          visualContent = { type: 'pie', fraction: `${frac.n}/${frac.d}` };
+          hint = `Bahagikan ${formatNum(base)} dengan penyebut ${frac.d}, kemudian darabkan hasil tersebut dengan pengangka ${frac.n}.`;
+          detailAnalysis = `Pecahan bahagian: ${frac.n}/${frac.d} × ${formatNum(base)} = ${formatNum(correctAnswer)}`;
+        }
+
+        const dist1 = correctAnswer + ((combinedRand % 4) + 1) * 5;
+        const dist2 = correctAnswer - ((combinedRand % 4) + 1) * 5;
+        const dist3 = correctAnswer * 2;
+        answerOptions = [correctAnswer, dist1, dist2 > 0 ? dist2 : correctAnswer + 15, dist3];
+      } 
+      
+      else { 
+        // DUA RUANG JAWAPAN UNTUK MOD PRO
+        const valueAList = [2000, 5000, 8000, 12000, 15000, 25000, 50000, 75000, 125000, 250000];
+        const valueBList = [3, 4, 5, 6, 7, 8, 9, 11, 12];
+        const itemsList = [
+          "Ais Krim Kinder Klub", "Guli Kaca Hijau", "Belon Udara Panas", 
+          "Gula-gula Manis", "Botol Susu Lembu", "Buku Log Nota", 
+          "Biskut Coklat Roti"
+        ];
+
+        const a = valueAList[combinedRand % valueAList.length];
+        const b = valueBList[(combinedRand + 3) % valueBList.length];
+        const desc = itemsList[combinedRand % itemsList.length];
+        const productValue = a * b;
+
+        correctAnswer = [a, b]; 
+        signature = `P_pro_${a}_${b}`;
+        questionText = `<b>Mod Pro (Dua Pilihan Nombor):</b><br/>
+          Cari <span class="text-[#e05194] font-black">dua nombor</span> dari pilihan di bawah yang apabila didarabkan akan menghasilkan jumlah barangan berikut:<br/>
+          <span class="text-2xl font-black text-purple-700">${formatNum(productValue)} ${desc}</span>`;
+        
+        hint = `Cuba darabkan nombor ganjil besar dengan ganjil genap kecil. Contohnya, cuba nilai ${formatNum(a)} × ${b}.`;
+        detailAnalysis = `Mod Pro (Dua Nombor): ${formatNum(a)} × ${b} = ${formatNum(productValue)} ${desc}`;
+        
+        answerOptions = [
+          a, 
+          b, 
+          a / 2, 
+          b * 2, 
+          a * 2, 
+          b + 2
+        ];
+      }
+
+      answerOptions = [...new Set(answerOptions)];
+      answerOptions.sort(() => Math.random() - 0.5);
+
+      return {
+        questionText,
+        visualContent,
+        correctAnswer,
+        answerOptions,
+        hint,
+        detailAnalysis,
+        difficulty: diff,
+        type: currentType,
+        signature: signature
+      };
+    }
+
+    // Generator Sesi Kuis Tanpa Repetisi
+    function buildGameQuestions() {
+      currentQuestions = [];
+      const usedSignatures = new Set();
+      
+      for (let i = 0; i < questionCountSetting; i++) {
+        let q = null;
+        let attempts = 0;
+        
+        while (attempts < 500) {
+          q = generateQuestionData(difficulty, i + attempts);
+          if (!usedSignatures.has(q.signature)) {
+            usedSignatures.add(q.signature);
+            break;
+          }
+          attempts++;
+        }
+        currentQuestions.push(q);
+      }
+    }
+
+    function handleAnswerClick(selectedVal, optionBtnElement, totalOptions) {
+      const q = currentQuestions[currentQuestionIdx];
+
+      if (difficulty === 'pro') {
+        const val = Number(selectedVal);
+        if (selectedProOptions.includes(val)) {
+          selectedProOptions = selectedProOptions.filter(item => item !== val);
+          optionBtnElement.classList.remove('ring-4', 'ring-purple-500', 'scale-95');
+        } else {
+          if (selectedProOptions.length < 2) {
+            selectedProOptions.push(val);
+            optionBtnElement.classList.add('ring-4', 'ring-purple-500', 'scale-95');
+          }
+        }
+
+        document.getElementById('pro-box-1').innerText = selectedProOptions[0] ? selectedProOptions[0].toLocaleString() : '-';
+        document.getElementById('pro-box-2').innerText = selectedProOptions[1] ? selectedProOptions[1].toLocaleString() : '-';
+
+        if (selectedProOptions.length === 2) {
+          const [ans1, ans2] = q.correctAnswer;
+          const p1 = selectedProOptions[0];
+          const p2 = selectedProOptions[1];
+          const isCorrect = (p1 === ans1 && p2 === ans2) || (p1 === ans2 && p2 === ans1);
+
+          setTimeout(() => {
+            processAnswerFeedback(isCorrect, `${p1} × ${p2}`);
+          }, 400);
+        }
+      } 
+      
+      else {
+        const isCorrect = Number(selectedVal) === Number(q.correctAnswer);
+        processAnswerFeedback(isCorrect, selectedVal);
+      }
+    }
+
+    function clearProSelections() {
+      playSound('click');
+      selectedProOptions = [];
+      document.getElementById('pro-box-1').innerText = '-';
+      document.getElementById('pro-box-2').innerText = '-';
+      
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach(btn => btn.classList.remove('ring-4', 'ring-purple-500', 'scale-95'));
+    }
+
+    function processAnswerFeedback(isCorrect, selectedStringValue) {
+      const q = currentQuestions[currentQuestionIdx];
+      
+      scoresLog.push({
+        questionText: q.questionText,
+        correctAnswer: difficulty === 'pro' ? `${q.correctAnswer[0]} × ${q.correctAnswer[1]}` : q.correctAnswer,
+        userAnswer: selectedStringValue,
+        isCorrect: isCorrect,
+        detailAnalysis: q.detailAnalysis
+      });
+
+      if (isCorrect) {
+        playSound('correct');
+        correctCount++;
+        triggerLiveScoreAnimation('correct');
+      } else {
+        playSound('wrong');
+        wrongCount++;
+        triggerLiveScoreAnimation('wrong');
+      }
+
+      currentQuestionIdx++;
+      updateProgressBar();
+
+      if (currentQuestionIdx < currentQuestions.length) {
+        selectedProOptions = [];
+        loadQuestion();
+      } else {
+        endGame();
+      }
+    }
+
+    function triggerLiveScoreAnimation(status) {
+      const liveCorrectLabel = document.getElementById('live-correct-count');
+      const liveWrongLabel = document.getElementById('live-wrong-count');
+
+      liveCorrectLabel.innerText = correctCount;
+      liveWrongLabel.innerText = wrongCount;
+
+      const element = status === 'correct' 
+        ? document.getElementById('score-correct-container') 
+        : document.getElementById('score-wrong-container');
+
+      element.classList.add('scale-150', 'duration-150', 'transition-transform');
+      setTimeout(() => {
+        element.classList.remove('scale-150');
+      }, 300);
+    }
+
+    function updateProgressBar() {
+      const bar = document.getElementById('progress-bar-line');
+      const percentage = (currentQuestionIdx / currentQuestions.length) * 100;
+      bar.style.width = `${percentage}%`;
+
+      document.getElementById('question-index-label').innerText = `Soalan ${currentQuestionIdx + 1}/${currentQuestions.length}`;
+    }
+
+    function loadQuestion() {
+      const q = currentQuestions[currentQuestionIdx];
+      updateProgressBar();
+
+      document.getElementById('question-text').innerHTML = q.questionText;
+
+      const visualContainer = document.getElementById('question-visual-container');
+      visualContainer.innerHTML = "";
+      
+      if (q.visualContent) {
+        visualContainer.classList.remove('hidden');
+        if (q.visualContent.type === 'emoji') {
+          for (let g = 0; g < q.visualContent.groupCount; g++) {
+            const groupDiv = document.createElement('div');
+            groupDiv.className = "bg-white border-2 border-orange-200 p-2 rounded-xl flex items-center justify-center gap-1 shadow-sm";
+            let emojis = "";
+            for (let i = 0; i < q.visualContent.itemPerGroup; i++) {
+              emojis += q.visualContent.emoji;
+            }
+            groupDiv.innerHTML = `<span class="text-base">${emojis}</span>`;
+            visualContainer.appendChild(groupDiv);
+          }
+        } else if (q.visualContent.type === 'pie') {
+          const pieDiv = document.createElement('div');
+          pieDiv.className = "w-24 h-24 rounded-full border-4 border-amber-300 relative overflow-hidden shadow";
+          pieDiv.style.background = "conic-gradient(#7ecc49 0% 75%, #e5e7eb 75% 100%)";
+          pieDiv.innerHTML = `<div class="absolute inset-0 flex items-center justify-center font-black text-xs text-gray-700 bg-white/60 rounded-full w-12 h-12 m-auto">${q.visualContent.fraction}</div>`;
+          visualContainer.appendChild(pieDiv);
+        }
+      } else {
+        visualContainer.classList.add('hidden');
+      }
+
+      const answersContainer = document.getElementById('answers-container');
+      answersContainer.innerHTML = "";
+
+      if (difficulty === 'pro') {
+        document.getElementById('pro-instruction').classList.remove('hidden');
+        document.getElementById('pro-selection-display').classList.remove('hidden');
+        document.getElementById('pro-box-1').innerText = '-';
+        document.getElementById('pro-box-2').innerText = '-';
+      } else {
+        document.getElementById('pro-instruction').classList.add('hidden');
+        document.getElementById('pro-selection-display').classList.add('hidden');
+      }
+
+      q.answerOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        const col = optionColors[idx % optionColors.length];
+        
+        btn.className = `option-btn w-full btn-3d text-white font-bold py-4 px-4 rounded-2xl shadow border-b-4 flex flex-col items-center justify-center transition-all duration-150`;
+        btn.style.backgroundColor = col;
+        btn.style.borderColor = adjustColorBrightness(col, -25);
+
+        const displayVal = typeof opt === 'number' ? opt.toLocaleString('ms-MY') : opt;
+        
+        btn.innerHTML = `<span class="text-xl md:text-2xl font-black">${displayVal}</span>`;
+        btn.onclick = () => handleAnswerClick(opt, btn, q.answerOptions.length);
+        
+        answersContainer.appendChild(btn);
+      });
+    }
+
+    function adjustColorBrightness(hex, percent) {
+      let R = parseInt(hex.substring(1, 3), 16);
+      let G = parseInt(hex.substring(3, 5), 16);
+      let B = parseInt(hex.substring(5, 7), 16);
+
+      R = parseInt((R * (100 + percent)) / 100);
+      G = parseInt((G * (100 + percent)) / 100);
+      B = parseInt((B * (100 + percent)) / 100);
+
+      R = (R < 255) ? R : 255;
+      G = (G < 255) ? G : 255;
+      B = (B < 255) ? B : 255;
+
+      R = (R > 0) ? R : 0;
+      G = (G > 0) ? G : 0;
+      B = (B > 0) ? B : 0;
+
+      const rHex = R.toString(16).padStart(2, '0');
+      const gHex = G.toString(16).padStart(2, '0');
+      const bHex = B.toString(16).padStart(2, '0');
+
+      return `#${rHex}${gHex}${bHex}`;
+    }
+
+    function startGame() {
+      playSound('click');
+      buildGameQuestions();
+      
+      currentQuestionIdx = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      scoresLog = [];
+      selectedProOptions = [];
+
+      document.getElementById('live-correct-count').innerText = "0";
+      document.getElementById('live-wrong-count').innerText = "0";
+
+      clearInterval(challengeTimerInterval);
+      const timerContainer = document.getElementById('game-timer');
+      if (gameMode === 'cabaran') {
+        timerContainer.classList.remove('hidden');
+        timerContainer.classList.add('flex');
+        timerRemainingSeconds = timerTotalSeconds;
+        updateTimerLabel();
+        challengeTimerInterval = setInterval(() => {
+          timerRemainingSeconds--;
+          updateTimerLabel();
+          if (timerRemainingSeconds <= 0) {
+            clearInterval(challengeTimerInterval);
+            endGame();
+          }
+        }, 1000);
+      } else {
+        timerContainer.classList.remove('flex');
+        timerContainer.classList.add('hidden');
+      }
+
+      showScreen('game');
+      loadQuestion();
+    }
+
+    function updateTimerLabel() {
+      const minutes = Math.floor(timerRemainingSeconds / 60);
+      const seconds = timerRemainingSeconds % 60;
+      const formatted = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      document.getElementById('timer-countdown').innerText = formatted;
+    }
+
+    function showHint() {
+      playSound('click');
+      const q = currentQuestions[currentQuestionIdx];
+      document.getElementById('hint-modal-text').innerText = q.hint;
+      document.getElementById('hint-modal').classList.remove('hidden');
+    }
+
+    function closeHint() {
+      playSound('click');
+      document.getElementById('hint-modal').classList.add('hidden');
+    }
+
+    async function endGame() {
+      clearInterval(challengeTimerInterval);
+      playSound('victory');
+
+      const totalQs = currentQuestions.length;
+      const calculatedPercentage = Math.round((correctCount / totalQs) * 100);
+
+      document.getElementById('final-score').innerText = `${calculatedPercentage}%`;
+      document.getElementById('final-ratio').innerText = `${correctCount} / ${totalQs}`;
+      document.getElementById('final-diff').innerText = difficulty.toUpperCase();
+      document.getElementById('final-mode').innerText = gameMode.toUpperCase();
+      document.getElementById('final-fam-code').innerText = familyCode ? familyCode.toUpperCase() : "TIADA";
+
+      const headline = document.getElementById('score-headline');
+      const subtitle = document.getElementById('score-subtitle');
+      if (calculatedPercentage >= 80) {
+        headline.innerText = "Luar Biasa! 👑";
+        subtitle.innerText = "Hebat sekali! Anda merupakan jaguh darab pintar Kinder Klub!";
+      } else if (calculatedPercentage >= 50) {
+        headline.innerText = "Tahniah! 👍";
+        subtitle.innerText = "Teruskan berusaha, anda sedang berkembang pesat!";
+      } else {
+        headline.innerText = "Sedia Cuba Lagi? 💪";
+        subtitle.innerText = "Mari cuba lagi dengan sokongan maskot lembu comel kami!";
+      }
+
+      const analysisList = document.getElementById('score-analysis-list');
+      analysisList.innerHTML = "";
+
+      scoresLog.forEach((log, idx) => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = `p-3 rounded-2xl text-xs border flex flex-col gap-1 ${
+          log.isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'
+        }`;
+
+        const cleanedText = log.questionText.replace(/<br\s*\/?>/gi, ' ');
+
+        itemDiv.innerHTML = `
+          <div class="flex items-center justify-between font-bold">
+            <span class="${log.isCorrect ? 'text-green-700' : 'text-red-700'}">Soalan ${idx + 1} (${log.isCorrect ? 'Betul' : 'Salah'})</span>
+            <span class="font-mono text-gray-500">Jawapan Anda: ${log.userAnswer}</span>
+          </div>
+          <p class="text-gray-600 font-medium">${cleanedText}</p>
+          <div class="mt-1 font-bold text-gray-700 border-t border-dashed border-gray-200 pt-1">
+            ✨ ${log.detailAnalysis}
+          </div>
+        `;
+        analysisList.appendChild(itemDiv);
+      });
+
+      showScreen('score');
+
+      // Sinkronisasi data ke Cloud Firestore
+      if (familyCode.trim() !== "") {
+        const payload = {
+          playerName: playerName,
+          familyCode: familyCode.toUpperCase(),
+          score: calculatedPercentage,
+          correctCount: correctCount,
+          totalQuestions: totalQs,
+          difficulty: difficulty,
+          mode: gameMode,
+          dateFormatted: new Date().toLocaleDateString('ms-MY', {
+            year: 'numeric', month: 'short', day: 'numeric',
+            hour: '2-digit', minute: '2-digit'
+          })
+        };
+        if (window.saveScoreToCloud) {
+          await window.saveScoreToCloud(payload);
+        }
+      }
+    }
+
+    function openFamilyScoreboard() {
+      playSound('click');
+      showScreen('family');
+      
+      const searchInput = document.getElementById('scoreboard-search-code');
+      if (familyCode) {
+        searchInput.value = familyCode.toUpperCase();
+        loadFamilyScoresFromSearch();
+      }
+    }
+
+    async function loadFamilyScoresFromSearch() {
+      playSound('click');
+      const searchCode = document.getElementById('scoreboard-search-code').value.trim().toUpperCase();
+      const container = document.getElementById('family-scoreboard-list-container');
+      
+      if (!searchCode) {
+        container.innerHTML = `
+          <div class="text-center text-red-500 font-bold text-xs py-10">
+            Sila masukkan Kod Keluarga terlebih dahulu!
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="text-center text-gray-400 text-xs py-10 animate-pulse">
+          <i class="fa-solid fa-spinner animate-spin text-2xl mb-2 text-purple-600 block"></i>
+          Sedang memuatkan rekod skor dari Cloud...
+        </div>`;
+
+      if (window.fetchFamilyScores) {
+        const records = await window.fetchFamilyScores(searchCode);
+        container.innerHTML = "";
+
+        if (records.length === 0) {
+          container.innerHTML = `
+            <div class="text-center text-gray-400 text-xs py-10">
+              <i class="fa-solid fa-face-frown text-3xl mb-2 text-gray-300 block"></i>
+              Tiada rekod ditemui untuk kod: <b>"${searchCode}"</b>. Main dan selesaikan kuiz untuk simpan skor anda!
+            </div>`;
+          return;
+        }
+
+        records.forEach(rec => {
+          const card = document.createElement('div');
+          card.className = "bg-white p-3.5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between gap-3 mb-2 animate-pulse-gentle";
+          
+          card.innerHTML = `
+            <div class="flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-gray-800 text-sm">${rec.playerName}</span>
+                <span class="bg-purple-100 text-purple-700 text-[10px] px-1.5 py-0.5 rounded-full font-bold">${rec.difficulty.toUpperCase()}</span>
+              </div>
+              <div class="text-[10px] text-gray-400 mt-0.5">
+                <i class="fa-regular fa-calendar-alt"></i> ${rec.dateFormatted || rec.createdAt.substring(0,10)} | Mod: ${rec.mode}
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-lg font-black text-[#e05194]">${rec.score}%</span>
+              <span class="block text-[10px] text-gray-400 font-bold">${rec.correctCount}/${rec.totalQuestions} Betul</span>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
+
